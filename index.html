@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+< lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'ESSENCE DE MAX | Номерная и нишевая парфюмерия</title>
+<style>
+  :root{--bg:#0b0b0c;--card:#141416;--gold:#d4af37;--gold2:#f3d98b;--txt:#f4f4f6;--mut:#9a9aa2;--bdr:#26262b}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  body{background:var(--bg);color:var(--txt);padding-bottom:90px;line-height:1.45}
+  header{background:linear-gradient(180deg,#181510,#0b0b0c);border-bottom:1px solid var(--bdr);padding:24px 16px 18px;text-align:center}
+  .brand{font-size:1.7rem;font-weight:800;letter-spacing:3px;color:var(--gold)}
+  .sub{color:var(--mut);font-size:.8rem;letter-spacing:1.2px;text-transform:uppercase;margin-top:4px}
+  .info-box{background:#161512;border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:10px 12px;font-size:.8rem;color:#e5e5ea;margin-top:12px;max-width:780px;margin-left:auto;margin-right:auto}
+  .contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+  .cbtn{background:#1b1b1f;border:1px solid var(--bdr);color:var(--txt);padding:7px 13px;border-radius:20px;font-size:.8rem;text-decoration:none}
+  .wrap{max-width:980px;margin:0 auto;padding:16px}
+  .search{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--bdr);background:var(--card);color:var(--txt);font-size:.95rem;margin-bottom:12px}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:14px}
+  .tab{background:var(--card);border:1px solid var(--bdr);color:var(--mut);padding:8px 14px;border-radius:20px;font-size:.84rem;white-space:nowrap;cursor:pointer}
+  .tab.active{background:var(--gold);color:#000;font-weight:700;border-color:var(--gold)}
+  .builder{background:linear-gradient(145deg,#181510,#131316);border:1px solid var(--gold);border-radius:14px;padding:16px;margin-bottom:18px}
+  .builder h3{color:var(--gold);font-size:1.05rem;margin-bottom:4px}
+  .builder p{font-size:.82rem;color:var(--mut);margin-bottom:12px}
+  .b-grid{display:grid;grid-template-columns:1fr;gap:8px}
+  .b-row{display:flex;gap:6px;align-items:center}
+  .b-row span{font-size:.8rem;color:var(--gold2);width:78px;flex-shrink:0;font-weight:700}
+  .b-row select{flex:1;background:#0f0f11;border:1px solid var(--bdr);color:var(--txt);padding:8px;border-radius:8px;font-size:.82rem}
+  .b-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--bdr)}
+  .b-foot select{background:#0f0f11;border:1px solid var(--gold);color:var(--txt);padding:8px 10px;border-radius:8px;font-size:.84rem}
+  .b-add{background:var(--gold);color:#000;border:none;padding:10px 16px;border-radius:8px;font-weight:800;font-size:.85rem;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:15px;display:flex;flex-direction:column;justify-content:space-between}
+  .top-row{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+  .badge{font-size:.72rem;color:var(--gold);border:1px solid rgba(212,175,55,.4);padding:2px 8px;border-radius:12px}
+  .hit{font-size:.68rem;background:var(--gold);color:#000;font-weight:800;padding:2px 7px;border-radius:6px}
+  .title{font-size:1.03rem;font-weight:700;color:#fff}
+  .desc{font-size:.83rem;color:var(--mut);margin:5px 0 12px}
+  .sizes{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .sizes.combo-sz{grid-template-columns:repeat(3,1fr)}
+  .sbtn{background:#1d1d22;border:1px solid var(--bdr);color:var(--txt);padding:7px 2px;border-radius:8px;font-size:.72rem;cursor:pointer;text-align:center}
+  .sbtn:active{background:var(--gold);color:#000;font-weight:700}
+  .sbtn span{display:block;color:var(--gold2);font-weight:700;margin-top:2px;font-size:.75rem}
+  .sec{margin-top:32px;background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:18px}
+  .sec h2{color:var(--gold);font-size:1.15rem;margin-bottom:12px}
+  .rform{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+  .rform input,.rform select,.rform textarea{background:#0f0f11;border:1px solid var(--bdr);color:var(--txt);padding:10px;border-radius:8px;font-size:.9rem}
+  .rform button{background:var(--gold);color:#000;border:none;padding:11px;border-radius:8px;font-weight:700;cursor:pointer}
+  .rev-item{border-top:1px solid var(--bdr);padding:12px 0}
+  .rev-head{display:flex;justify-content:space-between;font-size:.9rem}
+  footer{text-align:center;color:var(--mut);font-size:.8rem;margin-top:26px;padding:14px;line-height:1.6}
+  .bar{position:fixed;bottom:0;left:0;right:0;background:#16161a;border-top:1px solid var(--gold);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:99}
+  .bar button{background:var(--gold);color:#000;border:none;padding:10px 18px;border-radius:10px;font-weight:800;font-size:.9rem;cursor:pointer}
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;align-items:center;justify-content:center;padding:16px}
+  .modal.open{display:flex}
+  .mbox{background:#16161a;border:1px solid var(--gold);border-radius:16px;width:100%;max-width:460px;padding:18px;max-height:88vh;overflow-y:auto}
+  .citem{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bdr);font-size:.86rem}
+  .acts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .acts a,.acts button{padding:12px;border-radius:10px;text-align:center;font-weight:700;text-decoration:none;color:#fff;font-size:.92rem;border:none;cursor:pointer}
+  .toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;padding:9px 18px;border-radius:20px;font-weight:700;font-size:.85rem;display:none;z-index:200}
+</style>
+</head>
+<>
+<div id="toast" class="toast">Добавлено в корзину!</div>
+<header>
+  <div class="brand">L'ESSENCE DE MAX</div>
+  <div class="sub">Номерная мужская, женская и нишевая парфюмерия (под заказ из Дубая)</div>
+  <div class="info-box">
+    Концентрированные ароматы на основе французских масел в стеклянных флаконах-спреях (5–50 мл).<br>
+    <strong>Стойкость:</strong> на коже 6–8 часов • на одежде — <strong>2–3 дня</strong>. Акция на комбо: <strong>4 + 1 БЕСПЛАТНО!</strong>
+  </div>
+  <div class="contacts">
+    <a class="cbtn" href="https://max.ru/u/f9LHodD0cOIMiz2P7mc3c89z1dYaosZURzUPFkm4pioXa5AESHPtkrLXqJY" target="_blank">MAX: +7 981 896-23-55</a>
+    <a class="cbtn" href="https://imo.im" target="_blank" onclick="copyText('+79818962355','Номер Imo (+79818962355) скопирован!')">Imo: +7 981 896-23-55</a>
+    <a class="cbtn" href="tel:+79818962355">Тел: +7 981 896-23-55</a>
+  </div>
+</header>
+<div class="wrap">
+  <input id="q" class="search" type="text" placeholder="Поиск по номеру, бренду или нотам (например: 105, Sauvage, Baccarat, 401)..." oninput="render()">
+  <div class="tabs">
+    <button class="tab active" onclick="setCat('ALL',this)">Все позиции</button>
+    <button class="tab" onclick="setCat('COMBO',this)">Комбо-наборы (4+1 🎁)</button>
+    <button class="tab" onclick="setCat('CLASSIC',this)">Классика (№ 101–130)</button>
+    <button class="tab" onclick="setCat('SELECTIVE',this)">SELECTIVE / Ниша (№ 301–315)</button>
+    <button class="tab" onclick="setCat('HIT',this)">Хиты продаж 🔥</button>
+  </div>
+  <div class="builder">
+    <h3>🎁 Собрать свой комбо-набор (Платите за 4 — 5-й аромат БЕСПЛАТНО!)</h3>
+    <p>Выберите любые 5 ароматов (мужские, женские или нишевые) и объём всех 5 флаконов:</p>
+    <div class="b-grid">
+      <div class="b-row"><span>Аромат 1:</span><select id="cb1"></select></div>
+      <div class="b-row"><span>Аромат 2:</span><select id="cb2"></select></div>
+      <div class="b-row"><span>Аромат 3:</span><select id="cb3"></select></div>
+      <div class="b-row"><span>Аромат 4:</span><select id="cb4"></select></div>
+      <div class="b-row"><span>5-й (FREE):</span><select id="cb5"></select></div>
+    </div>
+    <div class="b-foot">
+      <select id="cb-sz" onchange="updComboPrice()">
+        <option value="5 ml">5 × 5 ml (4+1 FREE)</option>
+        <option value="10 ml" selected>5 × 10 ml (4+1 FREE)</option>
+        <option value="20 ml">5 × 20 ml (4+1 FREE)</option>
+        <option value="30 ml">5 × 30 ml (4+1 FREE)</option>
+        <option value="50 ml">5 × 50 ml (4+1 FREE)</option>
+      </select>
+      <div style="font-weight:800;color:var(--gold2);font-size:1rem">Цена комбо: <span id="cb-pr">2000 ₽</span></div>
+      <button class="b-add" onclick="addCustomCombo()">+ Добавить свой комбо</button>
+    </div>
+  </div>
+  <div id="grid" class="grid"></div>
+  <div class="sec">
+    <h2>Отзывы покупателей</h2>
+    <div class="rform">
+      <input id="r-name" type="text" placeholder="Ваше имя">
+      <select id="r-stars">
+        <option value="★★★★★">★★★★★ (5/5)</option>
+        <option value="★★★★☆">★★★★☆ (4/5)</option>
+      </select>
+      <textarea id="r-text" rows="2" placeholder="Напишите ваш отзыв об ароматах..."></textarea>
+      <button onclick="addReview()">Оставить отзыв</button>
+    </div>
+    <div id="rev-list"></div>
+  </div>
+  <footer>
+    <strong>L'ESSENCE DE MAX</strong> • Muhammetgurbanov Ishanguly Annaberdiyevich<br>
+    Привозим компактными форматами (5–50 мл) под заказ из Дубая • Есть тестеры<br>
+    MAX / Imo / Тел: +7 981 896-23-55
+  </footer>
+</div>
+<div class="bar">
+  <div>
+    <div style="font-size:.78rem;color:var(--mut)">Корзина (<span id="ccount">0</span> шт.)</div>
+    <div id="ctot" style="font-size:1.1rem;font-weight:800;color:var(--gold)">0 ₽</div>
+  </div>
+  <button onclick="openCart()">Оформить заказ</button>
+</div>
+<div id="modal" class="modal" onclick="if(event.target===this)closeCart()">
+  <div class="mbox">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 style="color:var(--gold)">Ваш заказ</h3>
+      <button onclick="closeCart()" style="background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer">✕</button>
+    </div>
+    <div id="citems"></div>
+    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin-top:12px;color:var(--gold2)">
+      <span>Итого:</span><span id="mtot">0 ₽</span>
+    </div>
+    <div class="acts">
+      <a id="mx" href="https://max.ru/u/f9LHodD0cOIMiz2P7mc3c89z1dYaosZURzUPFkm4pioXa5AESHPtkrLXqJY" target="_blank" onclick="copyOrder('MAX')" style="background:#0077FF">Заказать напрямую в MAX (скопирует заказ)</a>
+      <button onclick="orderImo()" style="background:#00A884">Заказать через Imo (+7 981 896-23-55)</button>
+    </div>
+  </div>
+</div>
+<script>
+const P_CLS = {"5 ml":350,"10 ml":500,"20 ml":850,"30 ml":1150,"50 ml":1750};
+const P_SEL = {"5 ml":450,"10 ml":650,"20 ml":1100,"30 ml":1450,"50 ml":2100};
+const ITEMS = [
+  {no:"401",cat:"COMBO",hit:1,name:"Комбо «Для Неё и Для Него» (2 жен. + 2 муж. + 1 жен. БЕСПЛАТНО)",desc:"5 флаконов: № 304 Baccarat + № 305 Fleur Narcotique + № 105 Sauvage + № 102 Bleu de Chanel + № 308 Lost Cherry (FREE).",p:{"5×5 ml (4+1)":1600,"5×10 ml (4+1)":2300,"5×20 ml (4+1)":3900}},
+  {no:"402",cat:"COMBO",hit:1,name:"Комбо «Девичник VIP» (4 женских + 1 мужской БЕСПЛАТНО)",desc:"5 флаконов: № 304 Baccarat + № 308 Lost Cherry + № 311 Kirke + № 305 Fleur Narcotique + № 109 Eros (FREE).",p:{"5×5 ml (4+1)":1800,"5×10 ml (4+1)":2600,"5×20 ml (4+1)":4400}},
+  {no:"403",cat:"COMBO",hit:1,name:"Комбо «Мужской Клуб» (4 мужских + 1 женский БЕСПЛАТНО)",desc:"5 флаконов: № 101 1 Million + № 102 Bleu de Chanel + № 105 Sauvage + № 301 Aventus + № 305 Fleur Narcotique (FREE).",p:{"5×5 ml (4+1)":1500,"5×10 ml (4+1)":2150,"5×20 ml (4+1)":3650}},
+  {no:"404",cat:"COMBO",hit:0,name:"Комбо «Семейный Дуэт» (2 жен. + 2 муж. + 1 унисекс БЕСПЛАТНО)",desc:"5 флаконов: № 306 Bal d'Afrique + № 315 Angels' Share + № 106 Allure Sport + № 121 Stronger With You + № 309 Molecule 02 (FREE).",p:{"5×5 ml (4+1)":1600,"5×10 ml (4+1)":2300,"5×20 ml (4+1)":3900}},
+  {no:"405",cat:"COMBO",hit:0,name:"Комбо «Нишевый Пятёрочка» (3 унисекс + 1 муж. + 1 жен. БЕСПЛАТНО)",desc:"5 нишевых хитов: № 301 Aventus + № 302 Tobacco Vanille + № 314 Ombre Nomade + № 310 Intense Cafe + № 308 Lost Cherry (FREE).",p:{"5×5 ml (4+1)":1800,"5×10 ml (4+1)":2600,"5×20 ml (4+1)":4400}},
+  {no:"406",cat:"COMBO",hit:0,name:"Комбо «Классика на каждый день» (4 мужских + 1 в подарок БЕСПЛАТНО)",desc:"5 флаконов классики: № 104 Lacoste White + № 107 Acqua di Gio + № 112 Terre d'Hermes + № 129 Explorer + № 105 Sauvage (FREE).",p:{"5×5 ml (4+1)":1400,"5×10 ml (4+1)":2000,"5×20 ml (4+1)":3400}},
+  {no:"101",cat:"CLASSIC",hit:1,name:"Paco Rabanne — 1 Million",desc:"Тёплый, пряный, сладковатый, амбра",p:P_CLS},
+  {no:"102",cat:"CLASSIC",hit:1,name:"Chanel — Bleu de Chanel",desc:"Древесно-цитрусовый, статусный",p:P_CLS},
+  {no:"103",cat:"CLASSIC",hit:1,name:"Lacoste — Style in Play (Red)",desc:"Зелёное яблоко, хвоя, свежий",p:P_CLS},
+  {no:"104",cat:"CLASSIC",hit:1,name:"Lacoste — L.12.12 White",desc:"Лёгкий, чистый, спортивный",p:P_CLS},
+  {no:"105",cat:"CLASSIC",hit:1,name:"Dior — Sauvage",desc:"Свежий, перечный, бергамот, амброксан",p:P_CLS},
+  {no:"106",cat:"CLASSIC",hit:1,name:"Chanel — Allure Homme Sport",desc:"Бодрый цитрус, море, тёплый кедр",p:P_CLS},
+  {no:"107",cat:"CLASSIC",hit:0,name:"Giorgio Armani — Acqua di Giò",desc:"Морской, цитрусовый, лёгкий",p:P_CLS},
+  {no:"108",cat:"CLASSIC",hit:0,name:"Hugo Boss — Boss Bottled",desc:"Яблоко, корица, ваниль, древесина",p:P_CLS},
+  {no:"109",cat:"CLASSIC",hit:0,name:"Versace — Eros",desc:"Мята, зелёное яблоко, ваниль",p:P_CLS},
+  {no:"110",cat:"CLASSIC",hit:0,name:"Versace — Pour Homme",desc:"Свежий цитрус, нероли, кедр",p:P_CLS},
+  {no:"111",cat:"CLASSIC",hit:0,name:"Givenchy — Gentleman",desc:"Древесно-пряный, ирис, пачули",p:P_CLS},
+  {no:"112",cat:"CLASSIC",hit:0,name:"Hermès — Terre d'Hermès",desc:"Апельсин, ветивер, перец, минералы",p:P_CLS},
+  {no:"113",cat:"CLASSIC",hit:0,name:"Carolina Herrera — 212 Men",desc:"Зелёный, свежий, специи, мускус",p:P_CLS},
+  {no:"114",cat:"CLASSIC",hit:0,name:"Paco Rabanne — Invictus",desc:"Морской, грейпфрут, лавр, амбра",p:P_CLS},
+  {no:"115",cat:"CLASSIC",hit:0,name:"Dolce & Gabbana — The One for Men",desc:"Табак, имбирь, кардамон, амбра",p:P_CLS},
+  {no:"116",cat:"CLASSIC",hit:0,name:"Dolce & Gabbana — Light Blue Pour Homme",desc:"Средиземноморский цитрус, можжевельник",p:P_CLS},
+  {no:"117",cat:"CLASSIC",hit:0,name:"Yves Saint Laurent — La Nuit de L'Homme",desc:"Кардамон, лаванда, ветивер",p:P_CLS},
+  {no:"118",cat:"CLASSIC",hit:0,name:"Bvlgari — Aqva Pour Homme",desc:"Морские водоросли, мандарин, кедр",p:P_CLS},
+  {no:"119",cat:"CLASSIC",hit:0,name:"Antonio Banderas — Blue Seduction",desc:"Дыня, мята, капучино, морская свежесть",p:P_CLS},
+  {no:"120",cat:"CLASSIC",hit:0,name:"Clinique — Happy for Men",desc:"Яркий лайм, мандарин, морской бриз",p:P_CLS},
+  {no:"121",cat:"CLASSIC",hit:0,name:"Armani — Stronger With You",desc:"Каштан, ваниль, кардамон, шалфей",p:P_CLS},
+  {no:"122",cat:"CLASSIC",hit:0,name:"Yves Saint Laurent — Y Eau de Parfum",desc:"Яблоко, шалфей, имбирь, бобы тонка",p:P_CLS},
+  {no:"123",cat:"CLASSIC",hit:0,name:"Chanel — Egoiste Platinum",desc:"Лаванда, розмарин, герань, ветивер",p:P_CLS},
+  {no:"124",cat:"CLASSIC",hit:0,name:"Christian Dior — Fahrenheit",desc:"Кожа, лист фиалки, кедр, мускат",p:P_CLS},
+  {no:"125",cat:"CLASSIC",hit:0,name:"Carolina Herrera — Bad Boy",desc:"Чёрный перец, какао, бобы тонка",p:P_CLS},
+  {no:"126",cat:"CLASSIC",hit:0,name:"Givenchy — Pour Homme Blue Label",desc:"Грейпфрут, бергамот, перец, кедр",p:P_CLS},
+  {no:"127",cat:"CLASSIC",hit:0,name:"Paco Rabanne — Black XS",desc:"Лимон, пралине, корица, чёрный кардамон",p:P_CLS},
+  {no:"128",cat:"CLASSIC",hit:0,name:"Gucci — Guilty Pour Homme",desc:"Лаванда, лимон, флердоранж, пачули",p:P_CLS},
+  {no:"129",cat:"CLASSIC",hit:0,name:"Montblanc — Explorer",desc:"Бергамот, ветивер, пачули, кожа",p:P_CLS},
+  {no:"130",cat:"CLASSIC",hit:0,name:"Jean Paul Gaultier — Le Male",desc:"Мята, лаванда, ваниль, корица",p:P_CLS},
+  {no:"301",cat:"SELECTIVE",hit:0,name:"Creed — Aventus",desc:"Ананас, бергамот, дымная берёза, мускус",p:P_SEL},
+  {no:"302",cat:"SELECTIVE",hit:0,name:"Tom Ford — Tobacco Vanille",desc:"Табачный лист, ваниль, какао, специи",p:P_SEL},
+  {no:"303",cat:"SELECTIVE",hit:0,name:"Nasomatto — Black Afgano",desc:"Тёмная древесина, смолы, уд, ладан",p:P_SEL},
+  {no:"304",cat:"SELECTIVE",hit:0,name:"Maison Francis Kurkdjian — Baccarat Rouge 540",desc:"Шафран, амбра, еловая смола, кедр",p:P_SEL},
+  {no:"305",cat:"SELECTIVE",hit:0,name:"Ex Nihilo — Fleur Narcotique",desc:"Бергамот, личи, персик, древесный мускус",p:P_SEL},
+  {no:"306",cat:"SELECTIVE",hit:0,name:"Byredo — Bal d'Afrique",desc:"Ветивер, бергамот, лимон, чёрная смородина",p:P_SEL},
+  {no:"307",cat:"SELECTIVE",hit:0,name:"Le Labo — Santal 33",desc:"Сандал, кардамон, кожа, папирус, кедр",p:P_SEL},
+  {no:"308",cat:"SELECTIVE",hit:0,name:"Tom Ford — Lost Cherry",desc:"Спелая вишня, горький миндаль, бобы тонка",p:P_SEL},
+  {no:"309",cat:"SELECTIVE",hit:0,name:"Escentric Molecules — Molecule 02",desc:"Чистый амброксан, минеральная свежесть",p:P_SEL},
+  {no:"310",cat:"SELECTIVE",hit:0,name:"Montale — Intense Cafe",desc:"Свежемолотый кофе, роза, ваниль, амбра",p:P_SEL},
+  {no:"311",cat:"SELECTIVE",hit:0,name:"Tiziana Terenzi — Kirke",desc:"Маракуйя, персик, груша, мускус, сандал",p:P_SEL},
+  {no:"312",cat:"SELECTIVE",hit:0,name:"Tom Ford — Oud Wood",desc:"Редкий уд, сандал, кардамон, ветивер",p:P_SEL},
+  {no:"313",cat:"SELECTIVE",hit:0,name:"Parfums de Marly — Layton",desc:"Яблоко, лаванда, ваниль, кардамон, перец",p:P_SEL},
+  {no:"314",cat:"SELECTIVE",hit:0,name:"Louis Vuitton — Ombre Nomade",desc:"Уд, малина, ладан, шафран, бензоин",p:P_SEL},
+  {no:"315",cat:"SELECTIVE",hit:0,name:"Kilian — Angels' Share",desc:"Коньяк, корица, дуб, пралине, ваниль",p:P_SEL}
+];
+let curCat = "ALL", cart = [], currentOrderText = "";
+let revs = [
+  {n:"Артём К.",s:"★★★★★",t:"Заказал № 105 Sauvage и № 301 Aventus. На куртке держится реально 3 дня!"},
+  {n:"Тимур Р.",s:"★★★★★",t:"Взял комбо-набор 4+1, очень выгодно. № 315 Angels' Share — пушка."},
+  {n:"Мадина С.",s:"★★★★★",t:"Собрали свой комбо для себя и мужа, всё пришло аккуратно в стеклянных спреях."}
+];
+function initBuilder() {
+  const singles = ITEMS.filter(x => x.cat !== "COMBO");
+  const opts = singles.map(x => `<option value="${x.no}">№ ${x.no} ${x.name} (${x.cat === "SELECTIVE" ? "Ниша" : "Классика"})</option>`).join("");
+  ["cb1","cb2","cb3","cb4","cb5"].forEach((id, idx) => {
+    const el = document.getElementById(id);
+    el.innerHTML = opts;
+    if (singles[idx]) el.selectedIndex = idx;
+    el.onchange = updComboPrice;
+  });
+  updComboPrice();
+}
+function updComboPrice() {
+  const sz = document.getElementById("cb-sz").value;
+  const chosen = ["cb1","cb2","cb3","cb4","cb5"].map(id => ITEMS.find(x => x.no === document.getElementById(id).value));
+  const prices = chosen.map(x => x.p[sz]).sort((a, b) => b - a);
+  const total = prices[0] + prices[1] + prices[2] + prices[3];
+  document.getElementById("cb-pr").textContent = total + " ₽";
+  return { total, chosen, sz };
+}
+function addCustomCombo() {
+  const { total, chosen, sz } = updComboPrice();
+const listStr = chosen.map((x, i) => `№${x.no}${i === 4 ? " (FREE)" : ""}`).join(", ");
+  add("CUSTOM", `Свой комбо 4+1 [${listStr}]`, `5×${sz}`, total);
+}
+
+function setCat(c, el) {
+  curCat = c;
+  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+  el.classList.add("active");
+  render();
+}
+
+function render() {
+  const q = document.getElementById("q").value.toLowerCase();
+  const list = ITEMS.filter(x => {
+    const catOk = curCat === "ALL" || (curCat === "HIT" ? x.hit : x.cat === curCat);
+    const qOk = x.no.toLowerCase().includes(q) || x.name.toLowerCase().includes(q) || x.desc.toLowerCase().includes(q);
+    return catOk && qOk;
+  });
+  document.getElementById("grid").innerHTML = list.map(x => `
+    <div class="card">
+      <div>
+        <div class="top-row">
+          <span class="badge">№ ${x.no} • ${x.cat === "COMBO" ? "КОМБО 4+1" : x.cat}</span>
+          ${x.hit ? '<span class="hit">ХИТ</span>' : ''}
+        </div>
+        <div class="title">${x.name}</div>
+        <div class="desc">${x.desc}</div>
+      </div>
+      <div class="sizes ${x.cat === "COMBO" ? "combo-sz" : ""}">
+        ${Object.entries(x.p).map(([sz, pr]) => `<button class="sbtn" onclick="add('${x.no}','${x.name.replace(/'/g,"\\'")}','${sz}',${pr})">${sz}<span>${pr} ₽</span></button>`).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+function add(no, name, sz, pr) {
+  cart.push({no, name, sz, pr});
+  updateBar();
+  const t = document.getElementById("toast");
+  t.style.display = "block";
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => t.style.display = "none", 1400);
+}
+
+function updateBar() {
+  document.getElementById("ccount").textContent = cart.length;
+  document.getElementById("ctot").textContent = cart.reduce((a, b) => a + b.pr, 0) + " ₽";
+}
+
+function openCart() {
+  if (!cart.length) return alert("Корзина пуста! Выберите объём аромата или комбо-набор.");
+  renderM();
+  document.getElementById("modal").classList.add("open");
+}
+
+function closeCart() {
+  document.getElementById("modal").classList.remove("open");
+}
+
+function rm(i) {
+  cart.splice(i, 1);
+  updateBar();
+  if (!cart.length) return closeCart();
+  renderM();
+}
+
+function renderM() {
+  let t = 0, l = ["Здравствуйте! Хочу оформить заказ в L'ESSENCE DE MAX:"];
+  document.getElementById("citems").innerHTML = cart.map((x, i) => {
+    t += x.pr;
+    l.push(`• № ${x.no} ${x.name} (${x.sz}) — ${x.pr} ₽`);
+    return `<div class="citem"><div><strong>№ ${x.no}</strong> ${x.name} (${x.sz})</div><div style="white-space:nowrap">${x.pr} ₽ <button onclick="rm(${i})" style="background:none;border:none;color:#ff5555;font-weight:bold;cursor:pointer;margin-left:6px">✕</button></div></div>`;
+  }).join("");
+  l.push(`\nИтого: ${t} ₽`);
+  currentOrderText = l.join("\n");
+  document.getElementById("mtot").textContent = t + " ₽";
+}
+
+function copyText(txt, msg) {
+  if (navigator.clipboard) navigator.clipboard.writeText(txt);
+  alert(msg);
+}
+
+function copyOrder(app) {
+  if (navigator.clipboard && currentOrderText) {
+    navigator.clipboard.writeText(currentOrderText);
+    alert("Текст заказа скопирован! Вставьте его в открывшийся чат " + app + ".");
+  }
+}
+
+function orderImo() {
+  if (navigator.clipboard && currentOrderText) {
+    navigator.clipboard.writeText(currentOrderText);
+  }
+  alert("Текст заказа скопирован!\n\nОткройте приложение Imo, найдите номер +7 981 896-23-55 и вставьте сообщение с заказом.");
+  window.open("https://imo.im", "_blank");
+}
+
+function renderRevs() {
+  document.getElementById("rev-list").innerHTML = revs.map(r => `
+    <div class="rev-item">
+      <div class="rev-head"><strong>${r.n}</strong><span style="color:var(--gold)">${r.s}</span></div>
+      <p style="margin-top:4px;font-size:.9rem;color:#ddd">${r.t}</p>
+    </div>
+  `).join("");
+}
+
+function addReview() {
+  const n = document.getElementById("r-name").value.trim();
+  const t = document.getElementById("r-text").value.trim();
+  const s = document.getElementById("r-stars").value;
+  if (!n || !t) return alert("Пожалуйста, введите имя и текст отзыва.");
+  revs.unshift({n, s, t});
+  document.getElementById("r-name").value = "";
+  document.getElementById("r-text").value = "";
+  renderRevs();
+  alert("Спасибо! Ваш отзыв опубликован.");
+}
+
+initBuilder();
+render();
+renderRevs();
+</script>
+<!-- === НАЧАЛО БЛОКА ОТЗЫВОВ, ЗВЁЗД И ЧАЕВЫХ (L'ESSENCE DE MAX) === -->
+<section id="reviews-block" style="max-width: 600px; margin: 30px auto; padding: 20px; border: 1px solid #333; border-radius: 14px; background: #121212; color: #fff; font-family: sans-serif;">
+  <h2 style="margin-top: 0; text-align: center;">⭐ Отзывы покупателей и чаевые</h2>
+
+  <!-- Форма отправки -->
+  <div style="background: #1a1a1a; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+    <input type="text" id="revName" placeholder="Ваше имя" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #333; background: #242424; color: #fff; box-sizing: border-box;">
+
+    <div style="display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
+      <div style="flex: 1; min-width: 140px;">
+        <label style="font-size: 13px; color: #bbb;">Ваша оценка:</label>
+        <select id="revStars" style="width: 100%; padding: 9px; margin-top: 4px; border-radius: 8px; background: #242424; color: #ffd700; border: 1px solid #333; font-size: 15px;">
+          <option value="5">★★★★★ (5/5)</option>
+          <option value="4">★★★★☆ (4/5)</option>
+          <option value="3">★★★☆☆ (3/5)</option>
+          <option value="2">★★☆☆☆ (2/5)</option>
+          <option value="1">★☆☆☆☆ (1/5)</option>
+        </select>
+      </div>
+
+      <div style="flex: 1; min-width: 140px;">
+        <label style="font-size: 13px; color: #bbb;">Чаевые мастеру:</label>
+        <select id="revTip" style="width: 100%; padding: 9px; margin-top: 4px; border-radius: 8px; background: #242424; color: #4ade80; border: 1px solid #333; font-size: 15px;">
+          <option value="0">Без чаевых</option>
+          <option value="100">☕ 100 ₽</option>
+          <option value="200">🎁 200 ₽</option>
+          <option value="500">💎 500 ₽</option>
+          <option value="1000">👑 1000 ₽</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="tipInfo" style="display: none; background: #143322; border: 1px solid #22c55e; padding: 10px; border-radius: 8px; margin-bottom: 10px; font-size: 13px; color: #dcfce7;">
+      💚 Спасибо за чаевые! Перевод по СБП / Т-Банк: <b>+7 981 896-23-55</b><br>
+      После перевода нажмите «Опубликовать», и ваша отметка о чаевых появится в списке!
+    </div>
+
+    <textarea id="revText" rows="3" placeholder="Напишите ваш отзыв об ароматах..." style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #333; background: #242424; color: #fff; box-sizing: border-box;"></textarea>
+
+    <button id="revBtn" onclick="submitReview()" style="width: 100%; padding: 12px; border: none; border-radius: 8px; background: #d4af37; color: #000; font-weight: bold; font-size: 15px; cursor: pointer;">
+      Опубликовать отзыв
+    </button>
+  </div>
+
+  <!-- Список всех отзывов (видят все посетители) -->
+  <div id="revList" style="text-align: center; color: #888;">Загрузка отзывов...</div>
+</section>
+<script>
+const BIN_URL = "https:api.//jsonbin.io/v3/b/6b13c24a9ae09061bb991831";
+const ACCESS_KEY = "$2a$10$wCnGkcZU3skSAI/H3dsPnO3nPfUWBv97MAj7ugloI2dOjJq/uYg3C";
+
+document.getElementById("revTip").addEventListener("input", function() {
+  const val = Number(this.value) || 0;
+  document.getElementById("tipInfo").style.display = val > 0 ? "block" : "none";
+});
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+function drawReviews(items) {
+  const box = document.getElementById("revList");
+  if (!items || items.length === 0) {
+    box.innerHTML = "<p style='color:#777;'>Пока нет отзывов. Будьте первым!</p>";
+    return;
+  }
+  box.style.textAlign = "left";
+  box.innerHTML = items.map(r => {
+    const stars = Math.min(5, Math.max(1, Number(r.stars) || 5));
+    const starsStr = "★".repeat(stars) + "☆".repeat(5 - stars);
+    const tipVal = Number(r.tip) || 0;
+    const tipHtml = tipVal > 0
+      ? `<span style="background:#14532d; color:#4ade80; padding:3px 8px; border-radius:6px; font-size:12px;">Чаевые: ${tipVal} ₽</span>`
+      : "";
+    return `
+      <div style="background:#1c1c1c; padding:14px; border-radius:10px; margin-bottom:12px; border:1px solid #333;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <strong style="color:#d4af37;">${escapeHtml(r.name || "Клиент")}</strong>
+          <span style="color:#facc15; letter-spacing:2px;">${starsStr}</span>
+        </div>
+        <p style="margin:8px 0; font-size:14px; color:#eee;">${escapeHtml(r.text)}</p>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#888;">
+          <span>${escapeHtml(r.date || "")}</span>
+          ${tipHtml}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+async function loadReviews() {
+  try {
+    const res = await fetch(BIN_URL + "/latest", {
+      headers: { "X-Access-Key": ACCESS_KEY }
+    });
+    const raw = await res.text();
+    if (!res.ok) {
+      document.getElementById("revList").innerHTML = `<p style='color:#f87171;'>Код ${res.status}: ${raw}</p>`;
+      return;
+    }
+    const json = JSON.parse(raw);
+    drawReviews(json.record || []);
+  } catch (e) {
+    document.getElementById("revList").innerHTML = `<p style='color:#f87171;'>Ошибка сети: ${e.message}</p>`;
+  }
+}
+
+async function submitReview() {
+  const name = document.getElementById("revName").value.trim() || "Клиент";
+  const stars = Number(document.getElementById("revStars").value) || 5;
+  const tip = Number(document.getElementById("revTip").value) || 0;
+  const text = document.getElementById("revText").value.trim();
+  const btn = document.getElementById("revBtn");
+
+  if (!text) return alert("Пожалуйста, напишите отзыв!");
+
+  btn.disabled = true;
+  btn.textContent = "Публикуем...";
+
+  try {
+    const getRes = await fetch(BIN_URL + "/latest", {
+      headers: { "X-Access-Key": ACCESS_KEY }
+    });
+    const getRaw = await getRes.text();
+    if (!getRes.ok) {
+      throw new Error(`GET ${getRes.status}: ${getRaw}`);
+    }
+    const getJson = JSON.parse(getRaw);
+    const current = Array.isArray(getJson.record) ? getJson.record : [];
+
+    const newReview = {
+      name,
+      stars,
+      tip,
+      text,
+      date: new Date().toLocaleDateString("ru-RU")
+    };
+
+    const updated = [newReview, ...current];
+
+    const putRes = await fetch(BIN_URL, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Access-Key": ACCESS_KEY
+      },
+      body: JSON.stringify(updated)
+    });
+    const putRaw = await putRes.text();
+    if (!putRes.ok) {
+      throw new Error(`PUT ${putRes.status}: ${putRaw}`);
+    }
+
+    drawReviews(updated);
+    document.getElementById("revName").value = "";
+    document.getElementById("revText").value = "";
+    document.getElementById("revTip").value = "";
+    document.getElementById("tipInfo").style.display = "none";
+  } catch (e) {
+    alert("Ошибка: " + e.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Опубликовать отзыв";
+  }
+}
+
+loadReviews();
+</script>
+</body>
+</html>
